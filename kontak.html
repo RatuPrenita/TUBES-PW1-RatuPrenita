@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hubungi Kami — Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="brand-logo">Space</a>
+    <a href="index.html" class="btn-outline">← Kembali ke Beranda</a>
+  </header>
+
+  <!-- Bagian Utama -->
+  <main class="container">
+    <section class="hero-section">
+      <span class="subtitle">COMMERCIAL & HOSPITALITY PROJECTS</span>
+      <h1>Hubungi Kami</h1>
+    </section>
+
+    <div class="contact-wrapper">
+      <div class="contact-cards">
+        <div class="card">
+          <h2>Kontak Langsung</h2>
+          
+          <div class="contact-item">
+            <div>
+              <span class="label">WhatsApp Bisnis</span>
+              <p class="value" id="display-wa">+62 812-3456-7890</p>
+            </div>
+            <div class="actions">
+              <a href="https://wa.me/6281234567890" target="_blank" class="btn-primary">Chat WA</a>
+              <button class="btn-copy" onclick="salinTeks('display-wa', this)">Salin</button>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <span class="label">Email Resmi</span>
+              <p class="value" id="display-email">ratuprenita65@gmail.com</p>
+            </div>
+            <div class="actions">
+              <a href="mailto:ratuprenita65@gmail.com" class="btn-secondary">Kirim Email</a>
+              <button class="btn-copy" onclick="salinTeks('display-email', this)">Salin</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartu Sosial Media -->
+        <div class="card">
+          <h2>Sosial Media Kami</h2>
+          <p class="card-desc">Ikuti pembaruan proyek terbaru, katalog lokasi, dan portofolio kami:</p>
+          
+          <div class="social-links">
+            <a href="https://www.instagram.com/bttrflws_ra0lf/" target="_blank" class="social-btn">
+              <span>Instagram</span>
+              <span class="handle">@space.architecture ↗</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="social-btn">
+              <span>LinkedIn</span>
+              <span class="handle">Space Studio Official ↗</span>
+            </a>
+            <a href="https://id.pinterest.com/ratuprenita/" target="_blank" class="social-btn">
+              <span>Pinterest</span>
+              <span class="handle">Space Curated Locations ↗</span>
+            </a>
+            <a href="https://www.youtube.com/channel/UCs6YexGT76l2tzhXSAP-ajQ" target="_blank" class="social-btn">
+              <span>YouTube</span>
+              <span class="handle">Space Virtual Tours ↗</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function salinTeks(elementId, tombol) {
+      const teks = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(teks).then(() => {
+        const teksAsli = tombol.textContent;
+        tombol.textContent = "Tersalin!";
+        tombol.classList.add("copied");
+        setTimeout(() => {
+          tombol.textContent = teksAsli;
+          tombol.classList.remove("copied");
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
